@@ -20,7 +20,7 @@ concurrency:
 jobs:
   tests-unit:
     name: Unit Tests
-    runs-on: self-hosted-hoprnet-bigger
+    runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
       CI: "true"
@@ -40,7 +40,7 @@ jobs:
         run: nix develop -c cargo test --lib
   tests-integration:
     name: Integration Tests
-    runs-on: self-hosted-hoprnet-bigger
+    runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
       CI: "true"
@@ -60,7 +60,7 @@ jobs:
         run: nix develop -c cargo test --test '*' -- --test-threads=1
   tests-unit-nightly:
     name: Unit Tests Nightly
-    runs-on: self-hosted-hoprnet-bigger
+    runs-on: ubuntu-latest
     timeout-minutes: 60
     if: github.event.pull_request.draft == false
     env:
@@ -89,7 +89,7 @@ jobs:
           nix develop .#nightly -c cargo test -Z panic-abort-tests --lib
   build-candidate-binaries:
     name: Build Candidate Binaries
-    runs-on: self-hosted-hoprnet-bigger
+    runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
       fail-fast: false
